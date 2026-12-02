@@ -247,7 +247,7 @@ GPU replay and does not retain the frame's textures or geometry.
 
 ## Building
 
-The recorder source is maintained here from the [3DS-to-Wii-U Converter](https://github.com/Clone-34242342/3DS-to-Wii-U-Converter) project. See [LICENSE](LICENSE) for redistribution terms.
+The original Wii U Session Recorder source, tests, and documentation in this repository are dedicated to the public domain under [CC0 1.0 Universal](LICENSE). Python, Tcl/Tk, PyInstaller, and other bundled dependencies retain their respective terms. The release archives include third-party notices.
 
 Install PyInstaller with `python -m pip install pyinstaller==6.22.3`. Build on the corresponding operating system.
 
