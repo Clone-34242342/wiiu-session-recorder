@@ -10,7 +10,7 @@ from recorder import Recorder, Controller, WindowsControlServer, control, gui
 
 def run(report):
     with tempfile.TemporaryDirectory() as temp:
-        root = Path(temp)
+        root = Path(temp).resolve()
         controller = Controller(Recorder(root / 'logs'), '127.0.0.1', preferences_path=root/'preferences.json')
         with WindowsControlServer(root / 'control.json', controller) as server:
             thread = threading.Thread(target=server.serve_forever, daemon=True)
@@ -53,6 +53,12 @@ def run(report):
                 assert json.loads((root/'preferences.json').read_text())['console'] == '192.0.2.49'
                 window.destroy()
             def exercise():
+                with patch.object(controller, 'command', return_value={}) as audio_command:
+                    buttons['Use DSP'].invoke()
+                    buttons['Use emulated audio'].invoke()
+                    assert [call.args for call in audio_command.call_args_list] == [
+                        ('audio-decoder', 'dsp'), ('audio-decoder', 'emulated')
+                    ]
                 with patch('tkinter.filedialog.askdirectory', return_value=str(root/'chosen logs')):
                     buttons['Change logs folder…'].invoke()
                 assert controller.base_directory == root/'chosen logs'
