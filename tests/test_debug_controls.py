@@ -5,6 +5,15 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from runtime_channel import checked_command
 
 class DebugControls(unittest.TestCase):
+    def test_audio_decoder_command(self):
+        for setting in (0, 1):
+            command = f'set axoffload {setting}'
+            with self.assertRaises(ValueError):
+                checked_command(command)
+            self.assertEqual(checked_command(command, True), command)
+        with self.assertRaises(ValueError):
+            checked_command('set axoffload 2', True)
+
     def test_read_only_state_status(self):
         self.assertEqual(checked_command('state status'),'state status')
 

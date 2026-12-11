@@ -26,7 +26,7 @@ def checked_command(command, allow_renderer=False):
         if match and int(match[2],16) % 4 == 0 and ((match[1]=='read' and match[3] is None) or (match[1]=='write' and match[3] is not None)): return command
         if command in {'state save', 'state save-ram', 'state load', 'state load-file'}: return command
         if re.fullmatch(r'set speed (100|200|400)', command): return command
-        if re.fullmatch(r'set uberall [01]', command): return command
+        if re.fullmatch(r'set (uberall|axoffload) [01]', command): return command
         if re.fullmatch(r'set indexcache [0-3]', command): return command
         match = re.fullmatch(r'set nudge ([0-9]{1,3})', command)
         if match and (int(match[1]) <= 50 or int(match[1]) == 100): return command
