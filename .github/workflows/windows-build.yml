@@ -21,16 +21,17 @@ jobs:
         shell: pwsh
         run: |
           $report = Join-Path $pwd 'windows-smoke.json'
-          $process = Start-Process 'dist/WiiU-Session-Recorder.exe' -ArgumentList '--smoke-test', "`"$report`"" -PassThru
+          $process = Start-Process 'dist/WiiU-Session-Recorder.exe' -ArgumentList '--smoke-test', 'windows-smoke.json' -WorkingDirectory $pwd -PassThru
           if (-not $process.WaitForExit(60000)) {
             $process.Kill()
             throw 'Recorder smoke test timed out'
           }
+          if (Test-Path $report) { Get-Content $report }
           if ($process.ExitCode -ne 0 -or -not (Test-Path $report)) {
             throw "Recorder smoke test failed with exit code $($process.ExitCode)"
           }
-          Get-Content $report
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: WiiU-Session-Recorder-windows-x64
           path: |

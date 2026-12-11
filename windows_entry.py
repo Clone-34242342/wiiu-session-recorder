@@ -5,8 +5,13 @@ import traceback
 
 def main():
     if len(sys.argv) == 3 and sys.argv[1] == '--smoke-test':
-        from windows_smoke import run
-        run(Path(sys.argv[2]))
+        report = Path(sys.argv[2])
+        try:
+            from windows_smoke import run
+            run(report)
+        except Exception:
+            report.write_text(traceback.format_exc(), encoding='utf-8')
+            return 1
         return 0
     from recorder import main as record
     return record()
